@@ -130,7 +130,7 @@ export default function BeforeAfter() {
 
               {/* CTA */}
               <a
-                href="https://wa.me/0196849437?text=J'aime%20vos%20projets%20avant/apr%C3%A8s%20!%20Je%20souhaite%20demander%20un%20devis"
+                href="https://wa.me/2290196849437?text=J'aime%20vos%20projets%20avant/apr%C3%A8s%20!%20Je%20souhaite%20demander%20un%20devis"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-center bg-accent hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition-all duration-200 transform hover:scale-105"

@@ -1,124 +1,87 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { FaBroom, FaCircleCheck, FaMagnifyingGlass, FaSprayCanSparkles, FaTriangleExclamation } from 'react-icons/fa6'
 
-const CheckmarkIcon = () => (
-  <svg className="w-12 h-12 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-    <path fillRule="evenodd" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" clipRule="evenodd" />
-  </svg>
-)
-
-const ClipboardIcon = () => (
-  <svg className="w-12 h-12 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-3-7H8v2h8v-2z" />
-  </svg>
-)
-
-const StarIcon = () => (
-  <svg className="w-12 h-12 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2l-2.81 6.63L2 9.24l5.46 4.73L5.82 21 12 17.27z" />
-  </svg>
-)
+const steps = [
+  { title: 'Inspection des lieux', Icon: FaMagnifyingGlass },
+  { title: 'Évaluation des risques', Icon: FaTriangleExclamation },
+  { title: 'Choix des produits et équipements adaptés', Icon: FaSprayCanSparkles },
+  { title: 'Intervention', Icon: FaBroom },
+  { title: 'Contrôle qualité et rapport', Icon: FaCircleCheck }
+]
 
 export default function HowItWorks() {
-  const [visibleSteps, setVisibleSteps] = useState([false, false, false])
-  const sectionRef = useRef(null)
+  const listRef = useRef(null)
+  const inView = useInView(listRef, { amount: 0.3 })
+  const reduceMotion = useReducedMotion()
+  const [active, setActive] = useState(0)
 
+  // Le flux avance d'étape en étape tant que la section est visible
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            setVisibleSteps([false, false, false])
-            setTimeout(() => setVisibleSteps([true, false, false]), 100)
-            setTimeout(() => setVisibleSteps([true, true, false]), 400)
-            setTimeout(() => setVisibleSteps([true, true, true]), 700)
-          }
-        })
-      },
-      { threshold: 0.3 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  const steps = [
-    {
-      num: 1,
-      title: 'Évaluation des besoins',
-      desc: 'Nous analysons vos besoins spécifiques et vos priorités',
-      icon: ClipboardIcon
-    },
-    {
-      num: 2,
-      title: 'Intervention professionnelle',
-      desc: 'Notre équipe qualifiée exécute le travail avec excellence',
-      icon: CheckmarkIcon
-    },
-    {
-      num: 3,
-      title: 'Suivi et satisfaction',
-      desc: 'Nous veillons à votre satisfaction et votre confiance',
-      icon: StarIcon
-    }
-  ]
+    if (!inView || reduceMotion) return
+    const timer = setInterval(() => setActive(i => (i + 1) % steps.length), 1500)
+    return () => clearInterval(timer)
+  }, [inView, reduceMotion])
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-24 bg-gradient-to-b from-background to-white">
+    <section className="py-16 md:py-24 bg-gradient-to-b from-background to-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold text-text mb-4">
-            Comment ça marche
-          </h2>
-          <p className="text-text-muted text-lg max-w-2xl mx-auto">
-            Un processus simple et transparent pour une satisfaction garantie
-          </p>
-        </div>
+        <h2 className="text-4xl md:text-5xl font-bold text-text text-center mb-16">
+          Notre méthode de travail
+        </h2>
 
-        <div className="relative">
-          {/* Connection line */}
-          <div className="hidden md:block absolute top-24 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-primary-light opacity-20"></div>
+        <ol ref={listRef} className="flex flex-col lg:flex-row lg:items-start">
+          {steps.map(({ title, Icon }, i) => {
+            const reached = reduceMotion || i <= active
+            const current = !reduceMotion && i === active
 
-          {/* Steps */}
-          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
-            {steps.map((step, i) => {
-              const IconComponent = step.icon
-              const isVisible = visibleSteps[i]
+            return (
+              <motion.li
+                key={title}
+                className="relative flex-1 flex flex-col items-center text-center pb-12 last:pb-0 lg:pb-0"
+                initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+              >
+                {/* Liaison vers l'étape suivante : verticale sur mobile, horizontale sur grand écran */}
+                {i < steps.length - 1 && (
+                  <>
+                    <span className="lg:hidden absolute left-1/2 -translate-x-1/2 bottom-1 h-10 w-1 rounded bg-border overflow-hidden" aria-hidden="true">
+                      <motion.span className="block w-full h-full bg-accent origin-top" initial={false} animate={{ scaleY: reduceMotion || i < active ? 1 : 0 }} transition={{ duration: 0.6 }} />
+                    </span>
+                    <span className="hidden lg:block absolute top-12 left-[calc(50%+3.5rem)] w-[calc(100%-7rem)] h-1 rounded bg-border overflow-hidden" aria-hidden="true">
+                      <motion.span className="block w-full h-full bg-accent origin-left" initial={false} animate={{ scaleX: reduceMotion || i < active ? 1 : 0 }} transition={{ duration: 0.6 }} />
+                    </span>
+                  </>
+                )}
 
-              return (
-                <div
-                  key={i}
-                  className={`relative transition-all duration-500 ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                  }`}
-                >
-                  {/* Step Circle */}
-                  <div className="flex justify-center mb-8">
-                    <div className="relative">
-                      <div className="w-32 h-32 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden">
-                        {/* Semi-transparent overlay for better icon visibility */}
-                        <div className="absolute inset-0 bg-black/10 rounded-full"></div>
-                        <div className="relative z-10">
-                          <IconComponent />
-                        </div>
-                      </div>
-                      <div className="absolute top-0 right-0 w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center font-bold text-lg shadow-md">
-                        {step.num}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Step Content */}
-                  <div className="text-center">
-                    <h3 className="text-2xl font-bold text-text mb-3">{step.title}</h3>
-                    <p className="text-text-muted leading-relaxed">{step.desc}</p>
-                  </div>
-
-                  {/* Hover effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 rounded-2xl -z-10 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative mb-4">
+                  {current && (
+                    <motion.span
+                      className="absolute inset-0 rounded-full border-2 border-accent"
+                      initial={{ scale: 1, opacity: 0.8 }}
+                      animate={{ scale: 1.45, opacity: 0 }}
+                      transition={{ duration: 1.2, repeat: Infinity }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <motion.div
+                    className={`w-24 h-24 rounded-full border-2 flex items-center justify-center shadow-md transition-colors duration-500 ${
+                      current ? 'bg-accent border-accent text-white' : reached ? 'bg-surface border-accent text-accent' : 'bg-surface border-primary/30 text-primary'
+                    }`}
+                    animate={{ scale: current ? 1.12 : 1 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                  >
+                    <Icon className="w-9 h-9" aria-hidden="true" />
+                  </motion.div>
                 </div>
-              )
-            })}
-          </div>
-        </div>
+
+                <h3 className="text-xl font-bold text-text max-w-[12rem]">{title}</h3>
+              </motion.li>
+            )
+          })}
+        </ol>
       </div>
     </section>
   )

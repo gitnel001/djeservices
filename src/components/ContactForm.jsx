@@ -146,7 +146,7 @@ export default function ContactForm() {
           </button>
 
           <p className="text-center text-text-muted text-sm mt-6">
-            Ou appelez-nous directement : <a href="tel:+229196849437" className="text-accent font-semibold hover:underline">+229 1 96 84 94 37</a>
+            Ou appelez-nous directement : <a href="tel:+2290196849437" className="text-accent font-semibold hover:underline">+229 01 96 84 94 37</a>
           </p>
         </form>
       </div>

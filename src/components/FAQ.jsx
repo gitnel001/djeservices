@@ -3,7 +3,7 @@ import { useState } from 'react'
 const faqData = [
   {
     q: "Quels sont les services proposés par DJê Services?",
-    a: "DJê Services propose un large gamme de services: nettoyage classique, nettoyage professionnel, nettoyage industriel, lutte antiparasitaire, contrôle des rats et aménagement d'espaces verts."
+    a: "DJê Services propose : nettoyage professionnel, hygiène et désinfection, assainissement, lutte antiparasitaire et protection durable des bâtiments."
   },
   {
     q: "Êtes-vous disponible 24h/24?",
@@ -15,7 +15,7 @@ const faqData = [
   },
   {
     q: "Quel est votre zone de couverture?",
-    a: "Nous opérons principalement à Godomey et environs, mais nous pouvons discuter de services pour d'autres zones selon vos besoins."
+    a: "Partout au Bénin, nous accompagnons particuliers, propriétaires et entreprises avec des solutions sur mesure."
   }
 ]
 

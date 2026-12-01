@@ -43,7 +43,7 @@ export default function Navbar() {
         </div>
 
         {/* CTA Button */}
-        <a href="https://wa.me/229196849437?text=Bonjour%20DJê%20Services,%20je%20souhaite%20demander%20un%20devis" target="_blank" rel="noopener noreferrer" className="hidden md:block bg-accent hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg transition-all duration-200 transform hover:scale-105 cursor-pointer inline-block">
+        <a href="https://wa.me/2290196849437?text=Bonjour%20DJê%20Services,%20je%20souhaite%20demander%20un%20devis" target="_blank" rel="noopener noreferrer" className="hidden md:block bg-accent hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg transition-all duration-200 transform hover:scale-105 cursor-pointer inline-block">
           Demander un devis
         </a>
 
@@ -65,7 +65,7 @@ export default function Navbar() {
             <a href="#about" className="text-text hover:text-accent font-medium transition-colors cursor-pointer">À propos</a>
             <a href="#testimonials" className="text-text hover:text-accent font-medium transition-colors cursor-pointer">Témoignages</a>
             <a href="#contact" className="text-text hover:text-accent font-medium transition-colors cursor-pointer">Contact</a>
-            <a href="https://wa.me/229196849437?text=Bonjour%20DJê%20Services,%20je%20souhaite%20demander%20un%20devis" target="_blank" rel="noopener noreferrer" className="bg-accent text-white font-semibold px-4 py-2 rounded-lg w-full cursor-pointer hover:bg-orange-600 transition-colors inline-block text-center">
+            <a href="https://wa.me/2290196849437?text=Bonjour%20DJê%20Services,%20je%20souhaite%20demander%20un%20devis" target="_blank" rel="noopener noreferrer" className="bg-accent text-white font-semibold px-4 py-2 rounded-lg w-full cursor-pointer hover:bg-orange-600 transition-colors inline-block text-center">
               Demander un devis
             </a>
           </div>

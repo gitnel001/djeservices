@@ -13,7 +13,7 @@ export default function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
             <div className="absolute top-6 left-6 bg-accent text-white px-4 py-2 rounded-lg text-sm font-semibold">
-              5 ans d'expérience
+              Depuis 2019
             </div>
             <div className="absolute bottom-6 right-6 bg-white text-text px-4 py-2 rounded-lg text-sm font-semibold">
               Équipe certifiée
@@ -23,11 +23,14 @@ export default function About() {
           {/* Right side - Content */}
           <div>
             <h2 className="text-4xl md:text-5xl font-bold text-text mb-6">
-              Pourquoi nous choisir?
+              À propos de nous
             </h2>
 
+            <p className="text-lg text-text-muted mb-4 leading-relaxed">
+              Notre entreprise a vu le jour en 2019 et s'est établie au Bénin avec l'ambition d'y offrir des services de nettoyage d'un haut niveau de qualité. Depuis ses débuts, elle a connu une croissance régulière, portée par la confiance de ses clients et par la rigueur de ses équipes. Sa clientèle, d'abord composée de particuliers, s'est progressivement étendue aux organisations du secteur privé. Elle s'ouvre aujourd'hui au secteur public.
+            </p>
             <p className="text-lg text-text-muted mb-6 leading-relaxed">
-              DJê Services s'engage à fournir les plus hauts standards de nettoyage et d'entretien professionnel. Notre équipe dévouée apporte expertise, rigueur et passion à chaque projet.
+              Notre gamme de prestations est au cœur de notre développement et de notre positionnement sur le marché. Partout au Bénin, nous accompagnons particuliers, propriétaires et entreprises avec des solutions sur mesure. Chaque mission fait l'objet d'un suivi attentif, avant comme après notre intervention, afin de garantir une satisfaction durable.
             </p>
 
             <ul className="space-y-4 mb-8">
@@ -41,7 +44,7 @@ export default function About() {
               ))}
             </ul>
 
-            <a href="https://wa.me/229196849437?text=Bonjour%20DJê%20Services,%20j'aimerais%20en%20savoir%20plus%20sur%20vos%20services" target="_blank" rel="noopener noreferrer" className="inline-block bg-accent hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200 transform hover:scale-105 cursor-pointer shadow-lg hover:shadow-xl">
+            <a href="https://wa.me/2290196849437?text=Bonjour%20DJê%20Services,%20j'aimerais%20en%20savoir%20plus%20sur%20vos%20services" target="_blank" rel="noopener noreferrer" className="inline-block bg-accent hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200 transform hover:scale-105 cursor-pointer shadow-lg hover:shadow-xl">
               En savoir plus
             </a>
           </div>

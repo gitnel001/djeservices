@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import Services from './components/Services'
 import BeforeAfter from './components/BeforeAfter'
 import HowItWorks from './components/HowItWorks'
+import Plantation from './components/Plantation'
 import About from './components/About'
 import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
@@ -31,6 +32,7 @@ function App() {
       <Services />
       <BeforeAfter />
       <HowItWorks />
+      <Plantation />
       <About />
       <Testimonials />
       <FAQ />
