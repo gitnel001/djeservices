@@ -65,7 +65,7 @@ export default function Testimonials() {
                 <StarIcon key={i} />
               ))}
             </div>
-            <span className="text-lg font-semibold text-text-muted">4.9/5 - Hautement recommandé</span>
+            <span className="text-lg font-semibold text-text-muted">4,9/5 - Hautement recommandé</span>
           </div>
         </div>
 

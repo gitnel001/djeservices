@@ -2,19 +2,19 @@ import { useState } from 'react'
 
 const faqData = [
   {
-    q: "Quels sont les services proposés par DJê Services?",
+    q: "Quels sont les services proposés par DJê Services ?",
     a: "DJê Services propose : nettoyage professionnel, hygiène et désinfection, assainissement, lutte antiparasitaire et protection durable des bâtiments."
   },
   {
-    q: "Êtes-vous disponible 24h/24?",
+    q: "Êtes-vous disponible 24h/24 ?",
     a: "Oui, nous sommes disponibles 24h/24 et 7j/7 pour répondre à vos urgences et planifier vos interventions selon vos besoins."
   },
   {
-    q: "Utilisez-vous des produits écologiques?",
-    a: "Absolument! Nous utilisons exclusivement des produits écologiques et certifiés pour préserver votre santé et l'environnement."
+    q: "Utilisez-vous des produits écologiques ?",
+    a: "Absolument ! Nous utilisons exclusivement des produits écologiques et certifiés pour préserver votre santé et l'environnement."
   },
   {
-    q: "Quel est votre zone de couverture?",
+    q: "Quelle est votre zone de couverture ?",
     a: "Partout au Bénin, nous accompagnons particuliers, propriétaires et entreprises avec des solutions sur mesure."
   }
 ]
@@ -27,7 +27,7 @@ export default function FAQ() {
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-navy-dark mb-4">
-            Questions Fréquentes
+            Questions fréquentes
           </h2>
         </div>
 

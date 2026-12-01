@@ -37,7 +37,7 @@ export default function ContactForm() {
       <div className="max-w-2xl mx-auto px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-text mb-4">
-            Formulaire de Contact
+            Formulaire de contact
           </h2>
           <p className="text-lg text-text-muted">
             Remplissez ce formulaire et nous vous répondrons rapidement
@@ -63,7 +63,7 @@ export default function ContactForm() {
           {/* Email */}
           <div className="mb-6">
             <label htmlFor="email" className="block text-text font-semibold mb-2">
-              Adresse email
+              Adresse e-mail
             </label>
             <input
               type="email"
@@ -85,7 +85,7 @@ export default function ContactForm() {
               id="phone"
               name="phone"
               className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-              placeholder="+229 XX XX XX XX"
+              placeholder="+229 01 XX XX XX XX"
             />
           </div>
 
@@ -100,12 +100,11 @@ export default function ContactForm() {
               className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all"
             >
               <option value="">Sélectionner un service</option>
-              <option value="nettoyage-classique">Nettoyage classique</option>
               <option value="nettoyage-professionnel">Nettoyage professionnel</option>
-              <option value="nettoyage-industriel">Nettoyage industriel</option>
+              <option value="hygiene-desinfection">Hygiène et désinfection</option>
+              <option value="assainissement">Assainissement</option>
               <option value="lutte-antiparasitaire">Lutte antiparasitaire</option>
-              <option value="controle-rongeurs">Contrôle des rongeurs</option>
-              <option value="espaces-verts">Espaces verts</option>
+              <option value="protection-batiments">Protection durable des bâtiments</option>
             </select>
           </div>
 
@@ -142,7 +141,7 @@ export default function ContactForm() {
             disabled={isSubmitting}
             className="w-full bg-accent hover:bg-orange-600 disabled:bg-gray-400 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 disabled:hover:scale-100"
           >
-            {isSubmitting ? 'Envoi en cours...' : 'Envoyer mon demande'}
+            {isSubmitting ? 'Envoi en cours...' : 'Envoyer ma demande'}
           </button>
 
           <p className="text-center text-text-muted text-sm mt-6">
