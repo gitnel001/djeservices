@@ -3,7 +3,7 @@ import Logo from './Logo'
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-white pt-16 md:pt-20">
+    <footer className="bg-[#0F1E3D] text-white pt-16 md:pt-20">
       {/* Top border accent */}
       <div className="h-1 bg-gradient-to-r from-transparent via-accent to-transparent"></div>
 
@@ -14,7 +14,7 @@ export default function Footer() {
           <div>
             <div className="mb-6">
               <div className="mb-4">
-                <Logo size="lg" />
+                <span className="inline-block bg-white rounded-2xl px-3 py-1 shadow-md"><Logo size="lg" /></span>
               </div>
               <p className="text-gray-300 text-sm font-light">
                 Votre partenaire de confiance pour un nettoyage professionnel de qualité supérieure.
